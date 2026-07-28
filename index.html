@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhai ❤️</title>
+  body{
+margin:0;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#6a11cb);
+overflow:hidden;
+color:white;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:500px;
+backdrop-filter:blur(10px);
+}
+
+h1{
+font-size:40px;
+color:white;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+#message{
+margin-top:20px;
+font-size:22px;
+white-space:pre-line;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+ <div class="card">
+
+<h1>🎂 Happy Birthday Bhai ❤️</h1>
+
+<p>Click the button below 👇</p>
+
+<button onclick="startSurprise()">
+🎁 Open Surprise
+</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+let text = `🤲
+
+Happy Birthday Bhai ❤️
+
+Allah Aap Ko
+Lambi Zindagi De.
+Ameen ❤️
+
+Aur Mujhe
+Kamiyab Kar Ke
+Aap Ka Sahara Banaye.
+Ameen 🤲`;
+
+let i = 0;
+
+function startSurprise(){
+
+let voice = new SpeechSynthesisUtterance(
+"Happy Birthday Bhai. Allah aap ko lambi zindagi de. Ameen. Aur mujhe kamiyab karke aap ka sahara banaye. Ameen."
+);
+
+voice.lang = "en-US";
+voice.rate = 0.9;
+voice.pitch = 1.2;
+
+speechSynthesis.speak(voice);
+
+typing();
+
+}
+
+function typing(){
+
+if(i < text.length){
+
+document.getElementById("message").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typing,60);
+
+}
+
+}
+
+setInterval(function(){
+
+let heart = document.createElement("div");
+
+heart.className = "heart";
+
+heart.innerHTML = "❤️";
+
+heart.style.left = Math.random()*100 + "vw";
+
+heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},6000);
+
+},300);
+
+</script>
+
+</body>
+</html> 
+<body>
